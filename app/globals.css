@@ -722,6 +722,50 @@ button {
   animation: rise 0.55s var(--ease) both;
 }
 
+/* Swiping to a neighbour: the column leans the way the finger went, then the
+   next page arrives. At either end of the book a small tug says so. */
+@keyframes leaf-next {
+  to {
+    transform: translateX(-26px);
+    opacity: 0.28;
+  }
+}
+
+@keyframes leaf-prev {
+  to {
+    transform: translateX(26px);
+    opacity: 0.28;
+  }
+}
+
+@keyframes hold-next {
+  45% {
+    transform: translateX(-11px);
+  }
+}
+
+@keyframes hold-prev {
+  45% {
+    transform: translateX(11px);
+  }
+}
+
+.article[data-flight='next'] {
+  animation: leaf-next 0.2s var(--ease) both;
+}
+
+.article[data-flight='prev'] {
+  animation: leaf-prev 0.2s var(--ease) both;
+}
+
+.article[data-flight='tug-next'] {
+  animation: hold-next 0.3s var(--ease-soft) both;
+}
+
+.article[data-flight='tug-prev'] {
+  animation: hold-prev 0.3s var(--ease-soft) both;
+}
+
 .article .chapter-tag {
   display: inline-flex;
   align-items: center;
@@ -2267,4 +2311,21 @@ a.setting-link .go {
 
 a.setting-link:hover .go {
   transform: translateX(2px);
+}
+
+/* The swipe gesture only exists under a finger, so the hint does too. */
+.swipe-hint {
+  display: none;
+  margin: 26px 0 -6px;
+  text-align: center;
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  opacity: 0.85;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .swipe-hint {
+    display: block;
+  }
 }

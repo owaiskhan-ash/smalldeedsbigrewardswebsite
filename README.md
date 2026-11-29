@@ -117,6 +117,11 @@ python3 scripts/make-brand.py        # header marks, icons, favicon (reads the P
 - **Splash**: `components/Splash.tsx` shows the mark for about a second on the home
   screen, once per session. A head script sets `data-splash="off"` before first paint
   on repeat visits, so it never flashes back while navigating.
+- **Swipe to read on**: on a phone the reading column follows a horizontal swipe,
+  left for the next hadith and right for the previous one. At either end of the book
+  it tugs and springs back. Vertical scrolling, text selections, long presses and the
+  iOS edge-back gesture are all left alone, and swipes inside the left 26px are
+  ignored on purpose.
 - **Motion** is deliberately quiet: the paper wash drifts over 54s, the continue card
   glow breathes over 19s, a single sheen crosses the progress fill, narration settles
   in block by block. Everything sits inside `prefers-reduced-motion: no-preference`.
