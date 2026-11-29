@@ -40,8 +40,21 @@ export default function Home() {
   const toggle = (n: number) =>
     setOpen((cur) => (cur.includes(n) ? cur.filter((x) => x !== n) : [...cur, n]));
 
+  // On phones the chapter list is its own scroll area, so an opened chapter is
+  // pulled to the top of it instead of being buried below the fold.
+  const openChapter = (n: number, el: HTMLElement) => {
+    const opening = !open.includes(n);
+    toggle(n);
+    if (!opening) return;
+    if (!window.matchMedia('(max-width: 700px)').matches) return;
+    const card = el.closest('.chapter');
+    requestAnimationFrame(() => {
+      card?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    });
+  };
+
   return (
-    <div className="shell">
+    <div className="shell home">
       <TopBar />
 
       <section className="hero">
@@ -117,7 +130,7 @@ export default function Home() {
             >
               <button
                 className="chapter-head"
-                onClick={() => toggle(c.number)}
+                onClick={(e) => openChapter(c.number, e.currentTarget)}
                 aria-expanded={isOpen}
               >
                 <span className="chapter-num">{String(c.number).padStart(2, '0')}</span>

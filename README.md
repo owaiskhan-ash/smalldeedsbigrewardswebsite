@@ -71,3 +71,11 @@ Production runs on Vercel at **https://sdbr.justsimpleapps.online**
   in the background; settings shows the progress (“Available offline”).
 - Titles from the book are set in capitals; the UI softens them to title case for
   reading (see `titleCase` in `lib/data.ts`).
+- **Palette** — light beige paper with coffee ink, and an espresso variant for dark
+  mode. Every colour is a token at the top of `app/globals.css`; the manifest and
+  `app/layout.tsx` `themeColor` mirror them.
+- **Phones are a single screen** (`@media (max-width: 700px)`): the home and saved
+  views lock to `100dvh` and never scroll the page — only the chapter/saved list
+  scrolls inside, above the fixed bottom nav.
+- App icons are drawn from scratch with `python3 scripts/make-icons.py`
+  (Pillow, coffee + gold, same mark as `public/icon.svg`).
