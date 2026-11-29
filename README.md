@@ -1,1 +1,59 @@
-# smalldeedsbigrewardswebsite
+# Small Deeds, Big Rewards — Reader
+
+A quiet, fast, offline-first reader for the 100 ahadith in *Small Deeds With Big Rewards*
+(8 chapters), built as a static Next.js site.
+
+- **Reader** — one clean column, adjustable text size, optional Arabic, source citation under each narration
+- **Remembered position** — every hadith keeps its own scroll position, plus a global “continue reading” card
+- **Bookmarks & progress** — saved hadith and “x of 100 read” live on the device
+- **Search** — instant search across titles, narrations, duas and references (`⌘K` / `/`)
+- **Offline** — the site installs a service worker and quietly stores every page for offline reading
+- **Light & dark**, system-aware, with cross-document view transitions on supported browsers
+
+## Run it
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # static export into out/ + service worker
+npx serve out      # preview the production build
+```
+
+## Where things live
+
+```
+app/                routes (app router, static export)
+  page.tsx          home — hero, continue reading, chapters, search entry
+  read/[id]/        reader page, one static page per hadith
+  saved/            bookmarks + recently opened
+components/         UI (Reader, SearchOverlay, SettingsSheet, BottomNav, …)
+lib/data.ts         typed access to the book + title casing helpers
+lib/store.ts        localStorage-backed state (last read, positions, bookmarks, prefs)
+lib/offline.ts      service-worker registration, warm-up and status
+data/hadiths.json   generated book data (100 hadiths, 8 chapters)
+tools/extract.py    PDF → JSON extractor (incl. Arabic reconstruction)
+scripts/build-sw.mjs post-build service worker generator
+source/             the original PDF
+```
+
+## Rebuilding the data
+
+The text is parsed straight from the PDF, including the Arabic, which the PDF stores
+as visually-ordered glyphs. The extractor rebuilds each Arabic line by sorting its
+glyphs right-to-left and mapping the presentation forms back to normal letters.
+
+```bash
+pip install pymupdf
+npm run extract          # or: python3 tools/extract.py source/…pdf data/hadiths.json
+```
+
+A short `typo_fix` map at the bottom of `tools/extract.py` corrects obvious
+spelling slips in the source (sitting, after, offer, …) — edit or empty it there.
+
+## Notes
+
+- All state is local: no accounts, no analytics, no network calls after load.
+- The service worker caches the app shell on install and then warms every hadith page
+  in the background; settings shows the progress (“Available offline”).
+- Titles from the book are set in capitals; the UI softens them to title case for
+  reading (see `titleCase` in `lib/data.ts`).

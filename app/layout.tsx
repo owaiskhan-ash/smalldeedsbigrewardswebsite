@@ -1,0 +1,70 @@
+import type { Metadata, Viewport } from 'next';
+import '@fontsource-variable/fraunces/wght.css';
+import '@fontsource-variable/fraunces/wght-italic.css';
+import '@fontsource-variable/inter/index.css';
+import '@fontsource/amiri/arabic-400.css';
+import '@fontsource/amiri/arabic-700.css';
+import './globals.css';
+import AppBoot from '@/components/AppBoot';
+import GlobalSheets from '@/components/GlobalSheets';
+
+export const metadata: Metadata = {
+  title: 'Small Deeds, Big Rewards — 100 Ahadith',
+  description:
+    'A calm, offline-ready reader for 100 authentic hadith on small deeds that carry immense reward, arranged in 8 chapters.',
+  applicationName: 'Small Deeds',
+  manifest: '/manifest.webmanifest',
+  appleWebApp: {
+    capable: true,
+    title: 'Small Deeds',
+    statusBarStyle: 'default',
+  },
+  icons: {
+    icon: [
+      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+    ],
+    apple: [{ url: '/icons/apple-touch-icon.png', sizes: '180x180' }],
+  },
+  formatDetection: { telephone: false },
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f6f1e6' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a1310' },
+  ],
+};
+
+const themeScript = `
+(function(){
+  try {
+    var raw = localStorage.getItem('sdbr.v1');
+    var s = raw ? JSON.parse(raw) : {};
+    var p = (s && s.prefs) || {};
+    var t = p.theme || 'system';
+    var dark = t === 'dark' || (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    if (p.scale) document.documentElement.style.setProperty('--reading-scale', String(p.scale));
+  } catch (e) {}
+})();
+`;
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body>
+        {children}
+        <GlobalSheets />
+        <AppBoot />
+      </body>
+    </html>
+  );
+}
