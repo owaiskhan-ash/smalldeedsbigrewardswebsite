@@ -480,6 +480,9 @@ button {
 }
 
 .chapter {
+  /* overflow: hidden drops the automatic minimum height of a flex item, so in a
+     height-locked column the cards would shrink to bare strips. Never shrink. */
+  flex: 0 0 auto;
   border-radius: var(--radius);
   background: var(--surface);
   border: 1px solid var(--line);
@@ -1693,6 +1696,12 @@ button {
     position: relative;
     flex: none;
     padding: 6px 0 8px;
+    /* not sticky here, so the frosted panel only darkened a band of paper:
+       let the page glow run straight through the header instead */
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-bottom-color: transparent;
   }
 
   .home .hero,
@@ -1798,8 +1807,9 @@ button {
     overflow-y: auto;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
+    scroll-padding-block: 6px;
     margin: 10px -2px 0;
-    padding: 2px 2px 8px;
+    padding: 2px 2px 14px;
     gap: 8px;
   }
 
