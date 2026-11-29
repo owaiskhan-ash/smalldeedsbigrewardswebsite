@@ -40,7 +40,7 @@ export default function Reader({ id }: { id: number }) {
     let raf = 0;
     const measure = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      const r = max > 40 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      const r = max > 40 ? Math.min(1, Math.max(0, window.scrollY / max)) : 1;
       if (barRef.current) barRef.current.style.width = `${(r * 100).toFixed(2)}%`;
       const now = Date.now();
       if (restored.current && now - lastSave.current > 240) {
@@ -57,9 +57,16 @@ export default function Reader({ id }: { id: number }) {
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
+    requestAnimationFrame(measure);
+    // once the resume-jump has settled, start recording the position
+    const settle = setTimeout(() => {
+      restored.current = true;
+      measure();
+    }, 850);
     return () => {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
+      clearTimeout(settle);
       if (raf) cancelAnimationFrame(raf);
       // keep the last known position when leaving the page
       const max = document.documentElement.scrollHeight - window.innerHeight;

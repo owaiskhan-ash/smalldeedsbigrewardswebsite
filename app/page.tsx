@@ -105,11 +105,16 @@ export default function Home() {
       </button>
 
       <div className="chapters">
-        {chapters.map((c) => {
+        {chapters.map((c, index) => {
           const isOpen = open.includes(c.number);
           const items = hadiths.filter((h) => h.chapter === c.number);
           return (
-            <section className="chapter" key={c.number} data-open={isOpen}>
+            <section
+              className="chapter"
+              key={c.number}
+              data-open={isOpen}
+              style={{ animationDelay: `${0.04 + Math.min(index, 8) * 0.035}s` }}
+            >
               <button
                 className="chapter-head"
                 onClick={() => toggle(c.number)}
