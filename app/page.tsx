@@ -27,6 +27,12 @@ export default function Home() {
 
   useEffect(() => {
     if (!hydrated) return;
+    // On phones the list is only a few rows tall, so it starts with every chapter
+    // shut: all eight read as a table of contents and the reader opens one.
+    if (window.matchMedia('(max-width: 700px)').matches) {
+      setOpen([]);
+      return;
+    }
     const current = last ? getHadith(last.id) : null;
     setOpen([current?.chapter ?? 1]);
   }, [hydrated, last]);
@@ -49,8 +55,9 @@ export default function Home() {
     if (!opening) return;
     if (!window.matchMedia('(max-width: 700px)').matches) return;
     const card = el.closest('.chapter');
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     requestAnimationFrame(() => {
-      card?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      card?.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
     });
   };
 
@@ -65,7 +72,7 @@ export default function Home() {
         </h1>
         <p className="lede">
           One hundred authentic narrations on the quiet, everyday acts that carry an immense
-          reward, arranged into eight chapters for easy reading.
+          reward.
         </p>
 
         <div className="meta-row">
