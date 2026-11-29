@@ -64,6 +64,29 @@ Production runs on Vercel at **https://sdbr.justsimpleapps.online**
 - Absolute URLs (sitemap, robots, canonical, Open Graph) come from
   `NEXT_PUBLIC_SITE_URL` (default `https://sdbr.justsimpleapps.online`), see `lib/site.ts`.
 
+## Logo
+
+The calligraphy lockup is generated, not hand-exported — it lives in `public/logo/`:
+
+| file | use |
+| --- | --- |
+| `small-deeds-logo-silver.png` | faithful monochrome, silver on near-black (2048×2250) |
+| `small-deeds-logo-coffee.png` | coffee ink on beige — the brand colourway |
+| `small-deeds-logo-color.png` | gold on espresso |
+| `small-deeds-logo-family.png` | the three colourways side by side |
+| `small-deeds-mark-*.png` | the calligraphy alone, transparent background |
+
+`source/logo-original.png` is the supplied artwork (948×1060). `scripts/make-logo.py`
+lifts it off its background, upscales it and re-tints it — the Arabic is never
+redrawn, so every letterform stays exactly as drawn. Only the Latin wordmark below
+the mark is re-typeset (Inter Light, tracked to the same width).
+
+```bash
+pip install pillow numpy fonttools brotli
+npm install                          # supplies the Inter variable font
+python3 scripts/make-logo.py
+```
+
 ## Notes
 
 - All state is local: no accounts, no analytics, no network calls after load.
