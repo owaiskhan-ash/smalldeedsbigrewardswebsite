@@ -15,7 +15,7 @@ export default function SavedPage() {
   const items = hydrated ? bookmarks.map((id) => hadithById.get(id)).filter(Boolean) : [];
 
   return (
-    <div className="shell">
+    <div className="shell screen">
       <TopBar />
 
       <section className="hero" style={{ paddingBottom: 10 }}>
@@ -27,6 +27,8 @@ export default function SavedPage() {
           Everything you bookmark stays on this device — ready even without a connection.
         </p>
       </section>
+
+      <div className="screen-body">
 
       {hydrated && items.length === 0 && (
         <div className="empty" style={{ marginTop: 30 }}>
@@ -126,11 +128,12 @@ export default function SavedPage() {
         </>
       )}
 
-      <footer className="reader-foot" style={{ marginTop: 44 }}>
-        <span style={{ display: 'inline-flex', gap: 6, alignItems: 'center', justifyContent: 'center' }}>
-          <Sparkle size={11} /> No account needed · stored in your browser
-        </span>
-      </footer>
+        <footer className="reader-foot" style={{ marginTop: 44 }}>
+          <span style={{ display: 'inline-flex', gap: 6, alignItems: 'center', justifyContent: 'center' }}>
+            <Sparkle size={11} /> No account needed · stored in your browser
+          </span>
+        </footer>
+      </div>
     </div>
   );
 }
