@@ -16,3 +16,7 @@ export const SHARE_IMAGE = {
   height: 630,
   alt: 'Small Deeds, Big Rewards: the calligraphy mark above the title, 100 ahadith',
 };
+
+/** The Android build, linked from the footer and the settings sheet. */
+export const PLAY_URL =
+  'https://play.google.com/store/apps/details?id=com.aistudio.smalldeeds.kfkjqo&hl=en_IN';

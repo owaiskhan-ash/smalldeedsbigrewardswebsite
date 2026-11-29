@@ -18,6 +18,17 @@ export const Star = ({ size = 16, className }: P) => (
   </svg>
 );
 
+export const Play = ({ size = 20, className }: P) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
+    <path
+      d="M9 5.4 18.4 12 9 18.6z"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
 export const Bookmark = ({ size = 20, className, filled = false }: P & { filled?: boolean }) => (
   <svg {...base(size)} fill={filled ? 'currentColor' : 'none'} className={className}>
     <path d="M6 4.5A1.5 1.5 0 017.5 3h9A1.5 1.5 0 0118 4.5V21l-6-3.6L6 21V4.5z" />

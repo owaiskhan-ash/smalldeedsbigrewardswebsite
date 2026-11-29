@@ -263,13 +263,6 @@ def main() -> None:
         m.save(OUT / f"small-deeds-mark-{name}.png", optimize=True)
         print(f"wrote public/logo/small-deeds-mark-{name}.png  {m.width}x{m.height}")
 
-    # light-weight marks for the splash screen
-    # WebP: the same mark as a 30 KB file instead of a 300 KB PNG
-    for src, dst in [("coffee", "splash-coffee.webp"), ("color", "splash-gold.webp")]:
-        m = build_mark(art, mask, *marks[src])
-        m.thumbnail((300, 430), Image.LANCZOS)
-        m.save(OUT / dst, format="WEBP", quality=90, method=6)
-        print(f"wrote public/logo/{dst}  {m.width}x{m.height}")
 
 
 if __name__ == "__main__":

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import TopBar from '@/components/TopBar';
 import OfflineBadge from '@/components/OfflineBadge';
+import PlayLink from '@/components/PlayLink';
 import {
   chapters,
   hadithById,
@@ -177,6 +178,9 @@ export default function Home() {
         </span>
         <span style={{ display: 'inline-flex', gap: 6, alignItems: 'center', justifyContent: 'center' }}>
           <Clock size={12} /> Works offline once opened · your progress stays on this device
+        </span>
+        <span style={{ marginTop: 10 }}>
+          <PlayLink />
         </span>
         <span style={{ marginTop: 6 }}>
           <OfflineBadge />
