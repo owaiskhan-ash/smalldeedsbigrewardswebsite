@@ -17,9 +17,15 @@ export async function generateMetadata({
   const { id } = await params;
   const h = getHadith(Number(id));
   if (!h) return {};
+  const title = `${h.id}. ${hadithTitle(h)}`;
+  const description = plainText(h).slice(0, 160);
   return {
-    title: `${h.id}. ${hadithTitle(h)} — Small Deeds, Big Rewards`,
-    description: plainText(h).slice(0, 160),
+    // The layout title template appends "— Small Deeds, Big Rewards".
+    title,
+    description,
+    alternates: { canonical: `/read/${h.id}/` },
+    openGraph: { title, description, type: 'article', url: `/read/${h.id}/` },
+    twitter: { card: 'summary', title, description },
   };
 }
 

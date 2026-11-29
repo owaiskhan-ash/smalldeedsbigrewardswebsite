@@ -7,12 +7,33 @@ import '@fontsource/amiri/arabic-700.css';
 import './globals.css';
 import AppBoot from '@/components/AppBoot';
 import GlobalSheets from '@/components/GlobalSheets';
+import { SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Small Deeds, Big Rewards — 100 Ahadith',
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: 'Small Deeds, Big Rewards — 100 Ahadith',
+    template: '%s — Small Deeds, Big Rewards',
+  },
   description:
     'A calm, offline-ready reader for 100 authentic hadith on small deeds that carry immense reward, arranged in 8 chapters.',
   applicationName: 'Small Deeds',
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    siteName: 'Small Deeds, Big Rewards',
+    url: '/',
+    title: 'Small Deeds, Big Rewards — 100 Ahadith',
+    description:
+      'A calm, offline-ready reader for 100 authentic hadith on small deeds that carry immense reward, arranged in 8 chapters.',
+    locale: 'en',
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Small Deeds, Big Rewards — 100 Ahadith',
+    description:
+      'A calm, offline-ready reader for 100 authentic hadith on small deeds that carry immense reward.',
+  },
   manifest: '/manifest.webmanifest',
   appleWebApp: {
     capable: true,
