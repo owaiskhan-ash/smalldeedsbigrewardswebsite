@@ -50,6 +50,20 @@ npm run extract          # or: python3 tools/extract.py source/…pdf data/hadit
 A short `typo_fix` map at the bottom of `tools/extract.py` corrects obvious
 spelling slips in the source (sitting, after, offer, …) — edit or empty it there.
 
+## Deploy
+
+Production runs on Vercel at **https://sdbr.justsimpleapps.online**
+(alias of `smalldeedsbigrewardswebsite.vercel.app`).
+
+- The project **must** keep its framework preset on **Next.js** (`vercel.json` pins it).
+  With no preset, Vercel runs the build but serves no output, so every route 404s.
+- `next.config.mjs` uses `output: 'export'`; Vercel serves the export directly —
+  there is nothing server-side to deploy.
+- Automatic git deployments are turned off for the project, so a push does not
+  publish. Trigger a deployment explicitly (dashboard *Redeploy*, or the Vercel API).
+- Absolute URLs (sitemap, robots, canonical, Open Graph) come from
+  `NEXT_PUBLIC_SITE_URL` (default `https://sdbr.justsimpleapps.online`), see `lib/site.ts`.
+
 ## Notes
 
 - All state is local: no accounts, no analytics, no network calls after load.
