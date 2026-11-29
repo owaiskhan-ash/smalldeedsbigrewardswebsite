@@ -24,7 +24,7 @@ export default function SavedPage() {
           Saved <em>ahadith</em>.
         </h1>
         <p className="lede">
-          Everything you bookmark stays on this device — ready even without a connection.
+          Everything you bookmark stays on this device, ready even without a connection.
         </p>
       </section>
 
@@ -35,7 +35,7 @@ export default function SavedPage() {
           <Bookmark size={30} className="chev" />
           <h3 style={{ marginTop: 14 }}>Nothing saved yet</h3>
           <p style={{ marginBottom: 20 }}>
-            Open any hadith and tap the bookmark — it will appear here.
+            Open any hadith and tap the bookmark, and it will appear here.
           </p>
           <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
             <a

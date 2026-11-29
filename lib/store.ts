@@ -53,7 +53,7 @@ function writeNow() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch {
-    /* storage blocked — the app keeps working in memory */
+    /* storage blocked, the app keeps working in memory */
   }
 }
 

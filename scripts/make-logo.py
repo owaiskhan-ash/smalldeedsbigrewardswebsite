@@ -7,7 +7,7 @@ up-scaled and re-tinted, which keeps every letterform exactly as drawn. Only the
 Latin wordmark under the mark is re-typeset, so it stays crisp at any size.
 
 Outputs (public/logo/):
-  small-deeds-logo-silver.png    faithful monochrome — silver on near-black
+  small-deeds-logo-silver.png    faithful monochrome, silver on near-black
   small-deeds-logo-coffee.png    coffee ink on light beige (brand colourway)
   small-deeds-logo-color.png     gold / copper on deep espresso
   small-deeds-mark-*.png         the mark alone, transparent background
@@ -56,12 +56,12 @@ ESPRESSO_LIGHT, ESPRESSO_DARK = (48, 30, 18), (16, 11, 8)
 def font(weight: int = 300, size: int = 100) -> ImageFont.FreeTypeFont:
     """Inter variable TTF, converted out of the npm package on first use.
 
-    The size has to be baked in at load time — Pillow ignores later writes to
-    Font.size — so every call returns a freshly loaded face.
+    The size has to be baked in at load time, Pillow ignores later writes to
+    Font.size, so every call returns a freshly loaded face.
     """
     if not FONT_TMP.exists():
         if not FONT_SRC.exists():
-            sys.exit("Inter font missing — run `npm install` first.")
+            sys.exit("Inter font missing, run `npm install` first.")
         FONT_TMP.parent.mkdir(parents=True, exist_ok=True)
         from fontTools.ttLib import TTFont
 
@@ -123,7 +123,7 @@ def mark_art() -> tuple[Image.Image, Image.Image, Image.Image]:
     """Scaled calligraphy (RGB) and a solid, antialiased alpha for it.
 
     The artwork already carries its own carved shadows, so the alpha is a filled
-    silhouette (dilated) — that keeps crevices from turning into holes once the
+    silhouette (dilated), that keeps crevices from turning into holes once the
     mark is tinted, while the RGB still supplies the relief.
     """
     src = Image.open(SRC).convert("RGB").crop((0, 0, 948, 935))  # drop the old wordmark
@@ -253,14 +253,23 @@ def main() -> None:
     sheet.save(OUT / "small-deeds-logo-family.png", optimize=True)
     print(f"wrote public/logo/small-deeds-logo-family.png  {sheet.width}x{sheet.height}")
 
-    for name, dark, light in [
-        ("small-deeds-mark-silver.png", (150, 150, 162), (255, 255, 255)),
-        ("small-deeds-mark-coffee.png", (58, 35, 22), (170, 128, 92)),
-        ("small-deeds-mark-color.png", (110, 66, 26), (250, 230, 186)),
-    ]:
+    marks = {
+        "silver": ((150, 150, 162), (255, 255, 255)),
+        "coffee": ((58, 35, 22), (170, 128, 92)),
+        "color": ((110, 66, 26), (250, 230, 186)),
+    }
+    for name, (dark, light) in marks.items():
         m = build_mark(art, mask, dark, light)
-        m.save(OUT / name, optimize=True)
-        print(f"wrote public/logo/{name}  {m.width}x{m.height}")
+        m.save(OUT / f"small-deeds-mark-{name}.png", optimize=True)
+        print(f"wrote public/logo/small-deeds-mark-{name}.png  {m.width}x{m.height}")
+
+    # light-weight marks for the splash screen
+    # WebP: the same mark as a 30 KB file instead of a 300 KB PNG
+    for src, dst in [("coffee", "splash-coffee.webp"), ("color", "splash-gold.webp")]:
+        m = build_mark(art, mask, *marks[src])
+        m.thumbnail((300, 430), Image.LANCZOS)
+        m.save(OUT / dst, format="WEBP", quality=90, method=6)
+        print(f"wrote public/logo/{dst}  {m.width}x{m.height}")
 
 
 if __name__ == "__main__":

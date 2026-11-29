@@ -1,5 +1,5 @@
 /* ============================================================
-   Small Deeds, Big Rewards — design tokens & base styles
+   Small Deeds, Big Rewards, design tokens & base styles
    ============================================================ */
 
 :root {
@@ -1659,7 +1659,7 @@ button {
 }
 
 /* ============================================================
-   Phones — one screen, app shell
+   Phones, one screen, app shell
    The home and saved views lock to the viewport: the page itself
    never scrolls, only the list inside it does.
    ============================================================ */
@@ -1957,4 +1957,204 @@ button {
   background: var(--accent);
   border-radius: inherit;
   transition: width 0.4s var(--ease);
+}
+
+/* ============================================================
+   Splash
+   ============================================================ */
+
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background: var(--bg);
+  transition: opacity 0.62s var(--ease-soft), visibility 0.62s;
+}
+
+.splash[data-leave='true'] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* set by the head script once the splash has been seen this session */
+html[data-splash='off'] .splash {
+  display: none;
+}
+
+.splash-mark {
+  display: block;
+  width: 94px;
+  height: 134px;
+  background: url('/logo/splash-coffee.webp') center / contain no-repeat;
+  animation: splash-mark 0.95s var(--ease) both;
+}
+
+:root[data-theme='dark'] .splash-mark {
+  background-image: url('/logo/splash-gold.webp');
+}
+
+.splash-rule {
+  display: block;
+  height: 1px;
+  width: 0;
+  background: var(--line-strong);
+  animation: splash-rule 0.9s 0.18s var(--ease) both;
+}
+
+@keyframes splash-mark {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.94);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@keyframes splash-rule {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+  to {
+    width: 56px;
+    opacity: 1;
+  }
+}
+
+/* ============================================================
+   Ambient motion
+   Long, low-amplitude movement only: nothing that pulls the eye
+   away from the text, and all of it off for reduced motion.
+   ============================================================ */
+
+@keyframes paper-drift {
+  from {
+    transform: translate3d(-1.2%, -0.8%, 0) scale(1.04);
+  }
+  to {
+    transform: translate3d(1.2%, 0.9%, 0) scale(1.07);
+  }
+}
+
+@keyframes glow-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.75;
+  }
+  to {
+    transform: translate3d(-12%, 10%, 0) scale(1.18);
+    opacity: 1;
+  }
+}
+
+@keyframes sheen {
+  0% {
+    transform: translateX(-120%);
+  }
+  55%,
+  100% {
+    transform: translateX(320%);
+  }
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1.5px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* the paper wash drifts very slowly behind everything */
+  body::before {
+    animation: paper-drift 54s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  /* the warm bloom on the continue card breathes */
+  .continue::after {
+    animation: glow-drift 19s ease-in-out infinite alternate;
+  }
+
+  /* a single pass of light along the progress fill */
+  .progress-track > i {
+    position: absolute;
+    overflow: hidden;
+  }
+
+  .progress-track > i::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 34%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, #fff 55%, transparent),
+      transparent
+    );
+    animation: sheen 7.5s 1.2s var(--ease-soft) infinite;
+  }
+
+  /* narration settles in, block by block */
+  .prose > *:nth-child(-n + 6) {
+    animation: rise 0.62s var(--ease) both;
+  }
+
+  .prose > *:nth-child(1) { animation-delay: 0.03s; }
+  .prose > *:nth-child(2) { animation-delay: 0.08s; }
+  .prose > *:nth-child(3) { animation-delay: 0.13s; }
+  .prose > *:nth-child(4) { animation-delay: 0.18s; }
+  .prose > *:nth-child(5) { animation-delay: 0.23s; }
+  .prose > *:nth-child(6) { animation-delay: 0.28s; }
+
+  /* the current tab breathes, barely */
+  .bottom-nav [data-active='true'] svg {
+    animation: bob 4.6s ease-in-out infinite;
+  }
+}
+
+/* micro-motion that is safe to keep even with reduced motion */
+.h-row .num,
+.pager .k svg,
+.brand .star svg,
+.chapter-head .chev {
+  transition: transform 0.3s var(--ease), opacity 0.3s;
+}
+
+.h-row:hover .num {
+  transform: translateX(2px);
+}
+
+.pager a:hover .k svg {
+  transform: translateX(2px);
+}
+
+.pager a.next:hover .k svg {
+  transform: translateX(-2px);
+}
+
+.brand:hover .star svg {
+  transform: rotate(18deg) scale(1.05);
+}
+
+.chapter-head:hover .chev {
+  transform: translateY(1px);
+}
+
+.chapter[data-open='true'] .chapter-head:hover .chev {
+  transform: rotate(180deg) translateY(-1px);
 }

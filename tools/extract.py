@@ -412,6 +412,8 @@ def main() -> None:
     def proofread(text: str) -> str:
         for bad, good in typo_fix.items():
             text = re.sub(rf"\b{bad}\b", good, text)
+        # house style: the book text carries no em dashes
+        text = re.sub(r"\s*\u2014\s*", ", ", text)
         return text
 
     for r in result:

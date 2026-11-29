@@ -6,14 +6,15 @@ import '@fontsource/amiri/arabic-400.css';
 import '@fontsource/amiri/arabic-700.css';
 import './globals.css';
 import AppBoot from '@/components/AppBoot';
+import Splash from '@/components/Splash';
 import GlobalSheets from '@/components/GlobalSheets';
-import { SITE_URL } from '@/lib/site';
+import { SHARE_IMAGE, SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Small Deeds, Big Rewards — 100 Ahadith',
-    template: '%s — Small Deeds, Big Rewards',
+    default: 'Small Deeds, Big Rewards · 100 Ahadith',
+    template: '%s · Small Deeds, Big Rewards',
   },
   description:
     'A calm, offline-ready reader for 100 authentic hadith on small deeds that carry immense reward, arranged in 8 chapters.',
@@ -23,16 +24,18 @@ export const metadata: Metadata = {
     type: 'website',
     siteName: 'Small Deeds, Big Rewards',
     url: '/',
-    title: 'Small Deeds, Big Rewards — 100 Ahadith',
+    title: 'Small Deeds, Big Rewards · 100 Ahadith',
     description:
       'A calm, offline-ready reader for 100 authentic hadith on small deeds that carry immense reward, arranged in 8 chapters.',
     locale: 'en',
+    images: [SHARE_IMAGE],
   },
   twitter: {
-    card: 'summary',
-    title: 'Small Deeds, Big Rewards — 100 Ahadith',
+    card: 'summary_large_image',
+    title: 'Small Deeds, Big Rewards · 100 Ahadith',
     description:
       'A calm, offline-ready reader for 100 authentic hadith on small deeds that carry immense reward.',
+    images: [SHARE_IMAGE.url],
   },
   manifest: '/manifest.webmanifest',
   appleWebApp: {
@@ -60,6 +63,18 @@ export const viewport: Viewport = {
   ],
 };
 
+const splashScript = `
+(function(){
+  try {
+    if (sessionStorage.getItem('sdbr.splash')) {
+      document.documentElement.dataset.splash = 'off';
+    } else {
+      sessionStorage.setItem('sdbr.splash', '1');
+    }
+  } catch (e) { document.documentElement.dataset.splash = 'off'; }
+})();
+`;
+
 const themeScript = `
 (function(){
   try {
@@ -80,8 +95,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: splashScript }} />
       </head>
       <body>
+        <Splash />
         {children}
         <GlobalSheets />
         <AppBoot />

@@ -117,7 +117,7 @@ export default function Reader({ id }: { id: number }) {
 
   const onShare = useCallback(async () => {
     const url = `${window.location.origin}/read/${id}/`;
-    const text = `${id}. ${hadithTitle(hadith)} — Small Deeds, Big Rewards`;
+    const text = `${id}. ${hadithTitle(hadith)} · Small Deeds, Big Rewards`;
     if (navigator.share) {
       try {
         await navigator.share({ title: hadithTitle(hadith), text, url });
@@ -164,7 +164,7 @@ export default function Reader({ id }: { id: number }) {
 
       <article className="article">
         <span className="chapter-tag">
-          Chapter {hadith.chapter} — {chapter ? chapterTitle(chapter) : ''}
+          Chapter {hadith.chapter} · {chapter ? chapterTitle(chapter) : ''}
         </span>
         <h1>{hadithTitle(hadith)}</h1>
 

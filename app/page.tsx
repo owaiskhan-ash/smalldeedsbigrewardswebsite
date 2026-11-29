@@ -64,12 +64,12 @@ export default function Home() {
         </h1>
         <p className="lede">
           One hundred authentic narrations on the quiet, everyday acts that carry an immense
-          reward — arranged into eight chapters for easy reading.
+          reward, arranged into eight chapters for easy reading.
         </p>
 
         <div className="meta-row">
           <span className="meta-chip">
-            <b>{hydrated ? readCount : '—'}</b> of 100 read
+            <b>{hydrated ? readCount : '…'}</b> of 100 read
           </span>
           <div className="progress-track" aria-hidden>
             <i style={{ width: `${hydrated ? pct : 0}%` }} />
@@ -112,7 +112,7 @@ export default function Home() {
       <button className="searchbar" onClick={() => ui.openSearch()} style={{ width: '100%', textAlign: 'left' }}>
         <Search size={18} />
         <span style={{ flex: 1, color: 'var(--muted)', fontSize: 15 }}>
-          Search the collection — “Fajr”, “charity”, “dua”…
+          Search the collection: “Fajr”, “charity”, “dua”…
         </span>
         <kbd className="desktop-only">⌘K</kbd>
       </button>

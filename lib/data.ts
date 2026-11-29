@@ -100,7 +100,7 @@ const TITLE_TYPOS: Record<string, string> = {
   humongous: 'humongous',
 };
 
-/** The source book sets every heading in capitals — this softens them for reading. */
+/** The source book sets every heading in capitals; this softens them for reading. */
 export function titleCase(input: string): string {
   const cleaned = input
     .replace(/\s*:-\s*/g, ': ')
