@@ -32,6 +32,8 @@ export default function Reader({ id }: { id: number }) {
   const restored = useRef(false);
   const lastSave = useRef(0);
   const [resumedAt, setResumedAt] = useState<number | null>(null);
+  const [flight, setFlight] = useState<'next' | 'prev' | 'tug-next' | 'tug-prev' | null>(null);
+  const touch = useRef<{ x: number; y: number; t: number } | null>(null);
 
   // scroll progress + persistence (writes to the DOM so scrolling never re-renders)
   useEffect(() => {
@@ -102,18 +104,82 @@ export default function Reader({ id }: { id: number }) {
     };
   }, [id]);
 
+  /**
+   * Leave for a neighbouring hadith with a short leaf, the page sliding the way
+   * the finger went. A plain navigation (not the client router) keeps the move
+   * working from the service worker cache when the phone is offline.
+   */
+  const leafTo = useCallback((href: string, dir: 'next' | 'prev') => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      window.location.href = href;
+      return;
+    }
+    setFlight(dir);
+    window.setTimeout(() => {
+      window.location.href = href;
+    }, 170);
+  }, []);
+
+  /** No more pages that way: a small tug, then back. */
+  const tug = useCallback((side: 'next' | 'prev') => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    setFlight(side === 'next' ? 'tug-next' : 'tug-prev');
+    window.setTimeout(() => setFlight(null), 320);
+  }, []);
+
   // keyboard navigation
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement | null;
       if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA')) return;
-      if (e.key === 'ArrowRight' && next) window.location.href = `/read/${next.id}/`;
-      if (e.key === 'ArrowLeft' && prev) window.location.href = `/read/${prev.id}/`;
+      if (e.key === 'ArrowRight') {
+        if (next) leafTo(`/read/${next.id}/`, 'next');
+        else tug('next');
+      }
+      if (e.key === 'ArrowLeft') {
+        if (prev) leafTo(`/read/${prev.id}/`, 'prev');
+        else tug('prev');
+      }
       if (e.key === 'b') store.toggleBookmark(id);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [id, next, prev]);
+  }, [id, next, prev, leafTo, tug]);
+
+  /**
+   * Swipe left for the next hadith, right for the previous one. Runs on the
+   * whole reading column, ignores vertical scrolling, long presses and text
+   * selections, and leaves the left edge alone so iOS can keep its back swipe.
+   */
+  const onTouchStart = (e: React.TouchEvent) => {
+    if (e.touches.length !== 1) {
+      touch.current = null;
+      return;
+    }
+    const t = e.touches[0];
+    touch.current = { x: t.clientX, y: t.clientY, t: Date.now() };
+  };
+
+  const onTouchEnd = (e: React.TouchEvent) => {
+    const start = touch.current;
+    touch.current = null;
+    if (!start || flight) return;
+    const t = e.changedTouches[0];
+    if (!t || start.x < 26) return;
+    const dx = t.clientX - start.x;
+    const dy = t.clientY - start.y;
+    if (Date.now() - start.t > 900) return;
+    if (Math.abs(dx) < 64 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+    const selection = window.getSelection();
+    if (selection && selection.toString().trim().length > 2) return;
+    if (dx < 0) {
+      if (next) leafTo(`/read/${next.id}/`, 'next');
+      else tug('next');
+    } else {
+      if (prev) leafTo(`/read/${prev.id}/`, 'prev');
+      else tug('prev');
+    }
+  };
 
   const onShare = useCallback(async () => {
     const url = `${window.location.origin}/read/${id}/`;
@@ -136,7 +202,15 @@ export default function Reader({ id }: { id: number }) {
   const isNarrator = (t: string) => t.length < 130 && t.trim().endsWith(':');
 
   return (
-    <div className="shell" style={{ paddingBottom: 64 }}>
+    <div
+      className="shell"
+      style={{ paddingBottom: 64 }}
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
+      onTouchCancel={() => {
+        touch.current = null;
+      }}
+    >
       <div className="reader-top">
         <a className="icon-btn" href="/" aria-label="Back to chapters">
           <ArrowLeft />
@@ -162,7 +236,7 @@ export default function Reader({ id }: { id: number }) {
         <i ref={barRef as React.RefObject<HTMLElement>} />
       </div>
 
-      <article className="article">
+      <article className="article" data-flight={flight ?? undefined}>
         <span className="chapter-tag">
           Chapter {hadith.chapter} · {chapter ? chapterTitle(chapter) : ''}
         </span>
@@ -223,6 +297,8 @@ export default function Reader({ id }: { id: number }) {
             );
           })}
         </div>
+
+        <p className="swipe-hint">Swipe left or right for the next hadith</p>
 
         <nav className="pager" aria-label="Hadith navigation">
           {prev ? (
