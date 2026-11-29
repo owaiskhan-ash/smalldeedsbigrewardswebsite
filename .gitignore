@@ -4,3 +4,7 @@ out/
 .DS_Store
 *.log
 tsconfig.tsbuildinfo
+
+# python
+__pycache__/
+*.pyc

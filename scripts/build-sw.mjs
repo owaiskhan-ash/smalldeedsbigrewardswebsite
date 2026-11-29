@@ -29,6 +29,10 @@ const files = walk(OUT);
 const ASSET_EXT = new Set(['.js', '.css', '.woff2', '.woff', '.ttf', '.svg', '.png', '.webmanifest', '.ico']);
 const core = files
   .filter((f) => ASSET_EXT.has(extname(f.path)) && !f.path.includes('.map'))
+  // brand artwork is not part of the app shell: precaching it would cost several
+  // megabytes on first install for images the reader never renders
+  .filter((f) => !f.path.startsWith('/logo/'))
+  .filter((f) => f.size < 400 * 1024)
   .map((f) => f.path);
 
 core.push('/', '/saved/');
