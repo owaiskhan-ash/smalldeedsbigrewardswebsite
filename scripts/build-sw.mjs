@@ -26,12 +26,14 @@ function walk(dir, acc = []) {
 }
 
 const files = walk(OUT);
-const ASSET_EXT = new Set(['.js', '.css', '.woff2', '.woff', '.ttf', '.svg', '.png', '.webmanifest', '.ico']);
+const ASSET_EXT = new Set(['.js', '.css', '.woff2', '.woff', '.ttf', '.svg', '.png', '.webp', '.webmanifest', '.ico']);
 const core = files
   .filter((f) => ASSET_EXT.has(extname(f.path)) && !f.path.includes('.map'))
   // brand artwork is not part of the app shell: precaching it would cost several
   // megabytes on first install for images the reader never renders
   .filter((f) => !f.path.startsWith('/logo/') && !f.path.startsWith('/og/'))
+  // the full-size marks are only needed for the splash, the 80px ones run the header
+  .filter((f) => !f.path.endsWith('-300.webp'))
   .filter((f) => f.size < 400 * 1024)
   .map((f) => f.path);
 

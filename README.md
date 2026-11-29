@@ -98,7 +98,8 @@ the mark is re-typeset (Inter Light, tracked to the same width).
 ```bash
 pip install pillow numpy fonttools brotli
 npm install                          # supplies the Inter variable font
-python3 scripts/make-logo.py
+python3 scripts/make-logo.py         # lockups and marks
+python3 scripts/make-brand.py        # header marks, icons, favicon (reads the PNGs above)
 ```
 
 ## Notes
@@ -122,5 +123,10 @@ python3 scripts/make-logo.py
 - **Phones are a single screen** (`@media (max-width: 700px)`): the home and saved
   views lock to `100dvh` and never scroll the page; only the chapter/saved list
   scrolls inside, above the fixed bottom nav.
-- App icons are drawn from scratch with `python3 scripts/make-icons.py`
-  (Pillow, coffee + gold, same mark as `public/icon.svg`).
+- **The logo runs the chrome**: the header shows `public/brand/mark-coffee-80.webp`
+  (gold in dark mode) and the favicon and app icons are the same mark on a beige
+  tile, so the tab, the install prompt and the page header all carry the real
+  calligraphy. `python3 scripts/make-brand.py` builds `public/brand/` (splash and
+  header marks), `public/icons/*.png` and `public/favicon.ico` from the logo PNGs.
+- **Android app**: `PLAY_URL` in `lib/site.ts` is the Google Play listing, linked from
+  the bottom nav, the settings sheet and the home footer.

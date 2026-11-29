@@ -3,7 +3,8 @@
 import { usePathname } from 'next/navigation';
 import { ui } from '@/lib/ui';
 import { useStore } from '@/lib/store';
-import { Bookmark, Home, Search } from './Icons';
+import { PLAY_URL } from '@/lib/site';
+import { Bookmark, Home, Play, Search } from './Icons';
 
 export default function BottomNav() {
   const pathname = usePathname() || '/';
@@ -39,6 +40,15 @@ export default function BottomNav() {
           )}
         </span>
         Saved
+      </a>
+      <a
+        href={PLAY_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Android app on Google Play"
+      >
+        <Play size={19} />
+        App
       </a>
     </nav>
   );

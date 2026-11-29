@@ -4,7 +4,8 @@ import { useState } from 'react';
 import { ui, useUI } from '@/lib/ui';
 import { store, useStore, useHydrated } from '@/lib/store';
 import { useOfflineStatus } from '@/lib/offline';
-import { Close, Moon, Sun, Sparkle } from './Icons';
+import { PLAY_URL } from '@/lib/site';
+import { ArrowRight, Close, Moon, Play, Sun, Sparkle } from './Icons';
 
 const SCALES = [0.9, 1, 1.12, 1.24, 1.36];
 
@@ -134,6 +135,25 @@ export default function SettingsSheet() {
             </button>
           )}
         </div>
+
+        <a
+          className="setting setting-link"
+          href={PLAY_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Get it on Google Play, opens the Play Store in a new tab"
+        >
+          <span className="play-glyph" aria-hidden>
+            <Play size={13} />
+          </span>
+          <div className="lab">
+            <b>Android app</b>
+            <span>Get it on Google Play</span>
+          </div>
+          <span className="go">
+            <ArrowRight size={15} />
+          </span>
+        </a>
 
         <div className="offline-line" data-state={offline.state}>
           <span className="pulse" />

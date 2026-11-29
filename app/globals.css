@@ -194,16 +194,28 @@ button {
   letter-spacing: -0.01em;
 }
 
-.brand .star {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
-  background: linear-gradient(150deg, var(--accent), color-mix(in srgb, var(--accent) 58%, #241309));
-  color: var(--accent-ink);
-  box-shadow: var(--shadow-sm);
+.brand .brand-mark {
+  display: block;
+  height: 29px;
+  width: auto;
   flex: none;
+  transition: transform 0.35s var(--ease);
+}
+
+.brand .brand-mark--gold {
+  display: none;
+}
+
+[data-theme='dark'] .brand .brand-mark--coffee {
+  display: none;
+}
+
+[data-theme='dark'] .brand .brand-mark--gold {
+  display: block;
+}
+
+.brand:hover .brand-mark {
+  transform: translateY(-1px) scale(1.035);
 }
 
 .topbar .spacer {
@@ -1991,12 +2003,12 @@ html[data-splash='off'] .splash {
   display: block;
   width: 94px;
   height: 134px;
-  background: url('/logo/splash-coffee.webp') center / contain no-repeat;
+  background: url('/brand/mark-coffee-300.webp') center / contain no-repeat;
   animation: splash-mark 0.95s var(--ease) both;
 }
 
 :root[data-theme='dark'] .splash-mark {
-  background-image: url('/logo/splash-gold.webp');
+  background-image: url('/brand/mark-gold-300.webp');
 }
 
 .splash-rule {
@@ -2130,7 +2142,6 @@ html[data-splash='off'] .splash {
 /* micro-motion that is safe to keep even with reduced motion */
 .h-row .num,
 .pager .k svg,
-.brand .star svg,
 .chapter-head .chev {
   transition: transform 0.3s var(--ease), opacity 0.3s;
 }
@@ -2147,14 +2158,103 @@ html[data-splash='off'] .splash {
   transform: translateX(-2px);
 }
 
-.brand:hover .star svg {
-  transform: rotate(18deg) scale(1.05);
-}
-
 .chapter-head:hover .chev {
   transform: translateY(1px);
 }
 
 .chapter[data-open='true'] .chapter-head:hover .chev {
   transform: rotate(180deg) translateY(-1px);
+}
+
+/* ============================================================
+   Google Play link
+   Quiet, in the site's own typeface: a glyph, two lines, an arrow.
+   ============================================================ */
+
+.play-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 13px 7px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.3s var(--ease), border-color 0.3s, box-shadow 0.3s;
+}
+
+.play-link:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+  box-shadow: var(--shadow-sm);
+}
+
+.play-glyph {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 9px;
+  flex: none;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.play-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  text-align: left;
+}
+
+.play-txt b {
+  font-size: 12.6px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1.2;
+}
+
+.play-txt span {
+  font-size: 10.4px;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  line-height: 1.2;
+}
+
+.play-go {
+  color: var(--muted);
+  transition: transform 0.3s var(--ease);
+}
+
+.play-link:hover .play-go {
+  transform: translateX(2px);
+}
+
+a.setting-link {
+  text-decoration: none;
+  color: inherit;
+  border-radius: 14px;
+  transition: background 0.3s var(--ease-soft);
+}
+
+a.setting-link .lab b {
+  transition: color 0.25s;
+}
+
+a.setting-link:hover .lab b,
+a.setting-link:focus-visible .lab b {
+  color: var(--accent);
+}
+
+a.setting-link .go {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  flex: none;
+  transition: transform 0.3s var(--ease);
+}
+
+a.setting-link:hover .go {
+  transform: translateX(2px);
 }

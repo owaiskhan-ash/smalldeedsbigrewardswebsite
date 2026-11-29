@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { ui } from '@/lib/ui';
-import { Search, Sliders, Star } from './Icons';
+import { Search, Sliders } from './Icons';
 
 export default function TopBar({ compact = false }: { compact?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
@@ -16,10 +16,23 @@ export default function TopBar({ compact = false }: { compact?: boolean }) {
 
   return (
     <header className="topbar" data-scrolled={scrolled}>
-      <a href="/" className="brand" aria-label="Home">
-        <span className="star">
-          <Star size={15} />
-        </span>
+      <a href="/" className="brand" aria-label="Small Deeds, Big Rewards, home">
+        <img
+          className="brand-mark brand-mark--coffee"
+          src="/brand/mark-coffee-80.webp"
+          width={80}
+          height={114}
+          alt=""
+          decoding="async"
+        />
+        <img
+          className="brand-mark brand-mark--gold"
+          src="/brand/mark-gold-80.webp"
+          width={80}
+          height={114}
+          alt=""
+          decoding="async"
+        />
         <span>Small Deeds</span>
       </a>
       <span className="spacer" />
