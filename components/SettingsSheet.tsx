@@ -34,7 +34,7 @@ export default function SettingsSheet() {
       case 'caching':
         return `Saving pages for offline… ${pct}%`;
       case 'complete':
-        return 'Available offline — every page is stored on this device.';
+        return 'Available offline: every page is stored on this device.';
       case 'error':
         return 'Offline storage unavailable in this browser.';
     }

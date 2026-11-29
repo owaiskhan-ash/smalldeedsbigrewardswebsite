@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Post-build step: writes out/sw.js — a service worker that
+ * Post-build step: writes out/sw.js, a service worker that
  *   • precaches the app shell, fonts and icons at install time
  *   • caches every page it sees, and can be told to warm the whole book
  *   • serves navigations from the cache first (instant + works offline)
@@ -11,7 +11,7 @@ import { join, relative, extname, sep } from 'node:path';
 
 const OUT = 'out';
 if (!existsSync(OUT)) {
-  console.error('[build-sw] out/ not found — run `next build` first.');
+  console.error('[build-sw] out/ not found, run `next build` first.');
   process.exit(1);
 }
 
@@ -31,7 +31,7 @@ const core = files
   .filter((f) => ASSET_EXT.has(extname(f.path)) && !f.path.includes('.map'))
   // brand artwork is not part of the app shell: precaching it would cost several
   // megabytes on first install for images the reader never renders
-  .filter((f) => !f.path.startsWith('/logo/'))
+  .filter((f) => !f.path.startsWith('/logo/') && !f.path.startsWith('/og/'))
   .filter((f) => f.size < 400 * 1024)
   .map((f) => f.path);
 
@@ -42,7 +42,7 @@ const hash = createHash('sha1')
   .digest('hex')
   .slice(0, 10);
 
-const sw = `/* Small Deeds, Big Rewards — service worker ${hash} */
+const sw = `/* Small Deeds, Big Rewards, service worker ${hash} */
 const VERSION = '${hash}';
 const CACHE = 'sdbr-' + VERSION;
 const CORE = ${JSON.stringify(core)};

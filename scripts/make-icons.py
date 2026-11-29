@@ -3,7 +3,7 @@
 
 Pure Pillow, no SVG renderer needed: the mark is a rounded square with a warm
 coffee gradient, a thin gold ring, an eight-point star and a small centre
-diamond — the same shape as public/icon.svg. Everything is drawn at 4x and
+diamond, the same shape as public/icon.svg. Everything is drawn at 4x and
 downsampled so the edges stay smooth.
 
     pip install pillow

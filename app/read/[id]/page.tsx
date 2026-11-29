@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Reader from '@/components/Reader';
 import { getHadith, hadithTitle, hadiths, plainText } from '@/lib/data';
+import { SHARE_IMAGE } from '@/lib/site';
 
 export function generateStaticParams() {
   return hadiths.map((h) => ({ id: String(h.id) }));
@@ -20,12 +21,18 @@ export async function generateMetadata({
   const title = `${h.id}. ${hadithTitle(h)}`;
   const description = plainText(h).slice(0, 160);
   return {
-    // The layout title template appends "— Small Deeds, Big Rewards".
+    // The layout title template appends "· Small Deeds, Big Rewards".
     title,
     description,
     alternates: { canonical: `/read/${h.id}/` },
-    openGraph: { title, description, type: 'article', url: `/read/${h.id}/` },
-    twitter: { card: 'summary', title, description },
+    openGraph: {
+      title,
+      description,
+      type: 'article',
+      url: `/read/${h.id}/`,
+      images: [SHARE_IMAGE],
+    },
+    twitter: { card: 'summary_large_image', title, description, images: [SHARE_IMAGE.url] },
   };
 }
 
